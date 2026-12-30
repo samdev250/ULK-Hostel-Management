@@ -2,10 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "frontend": {
-      "root": "frontend/",
-      "rewrites": [
-        { "source": "/(.*)", "destination": "/index.html" }
-      ]
+      "root": "frontend/"
     },
     "backend": {
       "root": "backend/",
@@ -16,6 +13,30 @@
     {
       "source": "/api/(.*)",
       "destination": { "service": "backend" }
+    },
+    {
+      "source": "/login",
+      "destination": { "service": "frontend", "path": "/index.html" }
+    },
+    {
+      "source": "/register",
+      "destination": { "service": "frontend", "path": "/index.html" }
+    },
+    {
+      "source": "/admin",
+      "destination": { "service": "frontend", "path": "/index.html" }
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": { "service": "frontend", "path": "/index.html" }
+    },
+    {
+      "source": "/student",
+      "destination": { "service": "frontend", "path": "/index.html" }
+    },
+    {
+      "source": "/student/:path*",
+      "destination": { "service": "frontend", "path": "/index.html" }
     },
     {
       "source": "/(.*)",
