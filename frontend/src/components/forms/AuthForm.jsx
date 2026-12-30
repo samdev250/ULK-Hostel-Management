@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Eye, EyeOff } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
 import { loginSchema, registerSchema } from '../../validators/auth.js';
@@ -12,6 +13,7 @@ export default function AuthForm({ mode }) {
   const [submitError, setSubmitError] = useState(null);
   const [infoMessage, setInfoMessage] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -76,8 +78,19 @@ export default function AuthForm({ mode }) {
 
       <div>
         <label htmlFor="password" className="block text-sm font-medium text-slate-700">Password</label>
-        <input id="password" type="password" autoComplete={isRegister ? 'new-password' : 'current-password'} {...register('password')}
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-ulk-600 focus:outline-none" />
+        <div className="relative mt-1">
+          <input id="password" type={showPassword ? 'text' : 'password'} autoComplete={isRegister ? 'new-password' : 'current-password'} {...register('password')}
+            className="w-full rounded-md border border-slate-300 px-3 py-2 pr-11 text-sm focus:border-ulk-600 focus:outline-none" />
+          <button
+            type="button"
+            onClick={() => setShowPassword((visible) => !visible)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-pressed={showPassword}
+            className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 hover:text-ulk-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-ulk-600"
+          >
+            {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
+          </button>
+        </div>
         {errors.password && <p className="mt-1 text-xs text-red-600">{errors.password.message}</p>}
       </div>
 
