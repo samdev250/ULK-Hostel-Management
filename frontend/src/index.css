@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ulk-50: #eef8fd;
+  --color-ulk-100: #d7effa;
+  --color-ulk-200: #b0dff4;
+  --color-ulk-400: #2a9dd6;
+  --color-ulk-600: #1677a9;
+  --color-ulk-700: #0e5a82;
+  --color-ulk-800: #0b446b;
+  --color-ulk-900: #0a2f5e;
+  --color-gold-50: #fffbe5;
+  --color-gold-100: #fff2b2;
+  --color-gold-500: #f7c831;
+  --color-gold-700: #9a7400;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#f4f8fb] font-sans text-slate-900 antialiased;
+  }
+
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-ulk-600;
+  }
+}
+
+@layer utilities {
+  .surface {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(10,47,94,0.04),0_8px_24px_-12px_rgba(10,47,94,0.08)];
+  }
+
+  .surface-muted {
+    @apply rounded-xl border border-slate-200/70 bg-slate-50/70;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-ulk-600;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-slate-200/70;
+  }
+}

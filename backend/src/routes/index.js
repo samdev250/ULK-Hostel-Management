@@ -1,0 +1,40 @@
+import { Router } from 'express';
+import healthRoutes from './health.routes.js';
+import publicRoutes from './public.routes.js';
+import authRoutes from './auth.routes.js';
+import studentRoutes from './student.routes.js';
+import hostelRoutes from './hostel.routes.js';
+import roomRoutes from './room.routes.js';
+import bedRoutes from './bed.routes.js';
+import academicPeriodRoutes from './academicPeriod.routes.js';
+import bookingRoutes from './booking.routes.js';
+import allocationRoutes from './allocation.routes.js';
+import waitingListRoutes from './waitingList.routes.js';
+import maintenanceRoutes from './maintenance.routes.js';
+import occupancyRoutes from './occupancy.routes.js';
+import inquiryRoutes from './inquiry.routes.js';
+import notificationRoutes from './notification.routes.js';
+import analyticsRoutes from './analytics.routes.js';
+import reportsRoutes from './reports.routes.js';
+
+const router = Router();
+
+router.use('/', healthRoutes);
+router.use('/public', publicRoutes);
+router.use('/auth', authRoutes);
+router.use('/students', studentRoutes);
+router.use('/hostels', hostelRoutes);
+router.use('/rooms', roomRoutes);
+router.use('/beds', bedRoutes);
+router.use('/academic-periods', academicPeriodRoutes);
+router.use('/bookings', bookingRoutes);
+router.use('/allocations', allocationRoutes);
+router.use('/waiting-list', waitingListRoutes);
+router.use('/maintenance', maintenanceRoutes);
+router.use('/occupancy', occupancyRoutes);
+router.use('/inquiries', inquiryRoutes);
+router.use('/notifications', notificationRoutes);
+router.use('/analytics', analyticsRoutes);
+router.use('/reports', reportsRoutes);
+
+export default router;
