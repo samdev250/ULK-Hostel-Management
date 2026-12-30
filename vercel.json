@@ -15,6 +15,22 @@
       "destination": { "service": "backend" }
     },
     {
+      "source": "/login",
+      "destination": { "service": "frontend", "path": "/index.html" }
+    },
+    {
+      "source": "/register",
+      "destination": { "service": "frontend", "path": "/index.html" }
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": { "service": "frontend", "path": "/index.html" }
+    },
+    {
+      "source": "/student/:path*",
+      "destination": { "service": "frontend", "path": "/index.html" }
+    },
+    {
       "source": "/(.*)",
       "destination": { "service": "frontend" }
     }
