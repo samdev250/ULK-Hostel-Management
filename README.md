@@ -2,6 +2,8 @@
 
 Design and Implementation of a Smart Web-Based Student Hostel Discovery, Booking, and Accommodation Allocation Management System for ULK Kigali and Gisenyi campuses.
 
+Deployment instructions: [Vercel](docs/deployment/vercel.md).
+
 ## Current status
 
 **Phases 1–4 — Initialization, architecture, database schema/RLS, and authentication (complete).**
