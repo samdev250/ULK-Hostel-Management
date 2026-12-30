@@ -13,21 +13,29 @@ const NAV_LINKS = [
 export default function PublicLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
-          <Link to="/" className="flex items-center gap-2.5 font-semibold text-ulk-700">
-            <img src={ULK_LOGO} alt="" className="h-9 w-9 object-contain" />
-            <span>{APP_NAME}</span>
-          </Link>
-          <nav className="flex items-center gap-5 text-sm" aria-label="Main navigation">
-            <div className="hidden items-center gap-5 lg:flex">
-              {NAV_LINKS.map(({ label, to }) => (
-                <Link key={to} to={to} className="text-slate-600 hover:text-ulk-700">{label}</Link>
-              ))}
-            </div>
-            <Link to="/register" className="hidden text-slate-700 hover:text-ulk-700 sm:inline">Create account</Link>
-            <Link to="/login" className="rounded-md bg-ulk-600 px-4 py-2 font-medium text-white hover:bg-ulk-700">Sign in</Link>
-          </nav>
+      <header className="sticky top-0 z-30 shadow-sm">
+        <div className="h-1 bg-ulk-header-gold" aria-hidden="true" />
+        <div className="bg-ulk-header-blue text-white">
+          <div className="mx-auto max-w-6xl px-6 py-2 text-[11px] font-semibold uppercase tracking-[0.12em]">
+            Student accommodation across ULK campuses
+          </div>
+        </div>
+        <div className="border-b border-white/10 bg-ulk-header text-white">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
+            <Link to="/" className="flex items-center gap-2.5 font-semibold text-white">
+              <img src={ULK_LOGO} alt="" className="h-9 w-9 object-contain" />
+              <span>{APP_NAME}</span>
+            </Link>
+            <nav className="flex items-center gap-5 text-sm" aria-label="Main navigation">
+              <div className="hidden items-center gap-5 lg:flex">
+                {NAV_LINKS.map(({ label, to }) => (
+                  <Link key={to} to={to} className="text-white/80 transition hover:text-ulk-header-gold">{label}</Link>
+                ))}
+              </div>
+              <Link to="/register" className="hidden text-white/85 transition hover:text-ulk-header-gold sm:inline">Create account</Link>
+              <Link to="/login" className="rounded-md bg-ulk-header-gold px-4 py-2 font-semibold text-ulk-header transition hover:brightness-95">Sign in</Link>
+            </nav>
+          </div>
         </div>
       </header>
       <main className="flex-1">
