@@ -1,12 +1,19 @@
-import { apiClient } from '../api/client.js';
+import { apiClient, setAccessToken } from '../api/client.js';
 import { supabase } from './supabase.js';
 
 export const authService = {
   async signIn({ email, password }) {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
-    const me = await apiClient.get('/auth/me');
-    return { session: data.session, user: me.data.user };
+    setAccessToken(data.session.access_token);
+    try {
+      const me = await apiClient.get('/auth/me');
+      return { session: data.session, user: me.data.user };
+    } catch (profileError) {
+      setAccessToken(null);
+      await supabase.auth.signOut();
+      throw profileError;
+    }
   },
 
   async signUp({ email, password, fullName }) {
