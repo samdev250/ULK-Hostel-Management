@@ -1,9 +1,17 @@
 import { apiClient, setAccessToken } from '../api/client.js';
 import { supabase } from './supabase.js';
 
+function requireSupabaseClient() {
+  if (!supabase) {
+    throw new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in Vercel, then redeploy.');
+  }
+  return supabase;
+}
+
 export const authService = {
   async signIn({ email, password }) {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    const client = requireSupabaseClient();
+    const { data, error } = await client.auth.signInWithPassword({ email, password });
     if (error) throw error;
     setAccessToken(data.session.access_token);
     try {
@@ -11,13 +19,14 @@ export const authService = {
       return { session: data.session, user: me.data.user };
     } catch (profileError) {
       setAccessToken(null);
-      await supabase.auth.signOut();
+      await client.auth.signOut();
       throw profileError;
     }
   },
 
   async signUp({ email, password, fullName }) {
-    const { data, error } = await supabase.auth.signUp({
+    const client = requireSupabaseClient();
+    const { data, error } = await client.auth.signUp({
       email,
       password,
       options: { data: { full_name: fullName } },
@@ -27,7 +36,7 @@ export const authService = {
   },
 
   async signOut() {
-    const { error } = await supabase.auth.signOut();
+    const { error } = await requireSupabaseClient().auth.signOut();
     if (error) throw error;
   },
 
