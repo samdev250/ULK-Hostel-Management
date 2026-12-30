@@ -35,7 +35,7 @@ function HostelCard({ hostel }) {
         {primaryImage ? (
           <img src={primaryImage.url} alt={primaryImage.altText || hostel.name} className="h-full w-full object-cover" />
         ) : (
-          <div className="absolute inset-0 bg-ulk-900/50" aria-hidden="true" />
+          <div className="absolute inset-0 bg-ulk-900/15" aria-hidden="true" />
         )}
         <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-ulk-900">
           {genderLabel(hostel.genderPolicy)}

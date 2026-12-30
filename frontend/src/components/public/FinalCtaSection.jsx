@@ -9,7 +9,7 @@ export function FinalCtaSection() {
         className="relative overflow-hidden rounded-2xl bg-cover bg-center px-6 py-14 text-center text-white sm:px-12"
         style={{ backgroundImage: `url(${CAMPUS_IMAGES.aerial})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-ulk-900/95 via-ulk-900/85 to-ulk-900/70" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ulk-900/75 via-ulk-900/55 to-ulk-900/35" aria-hidden="true" />
         <div className="relative">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Find your place on campus</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-ulk-100">

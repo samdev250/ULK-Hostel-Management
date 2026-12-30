@@ -159,7 +159,7 @@ export default function StudentHostelsPage() {
               <article key={hostel.id} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(16,56,39,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(16,56,39,0.18)]">
                 <div className="relative h-44 bg-ulk-900">
                   <img src={image.src} alt={image.alt || hostel.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ulk-900/70 via-ulk-900/10 to-transparent" aria-hidden="true" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ulk-900/35 via-ulk-900/5 to-transparent" aria-hidden="true" />
                   <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
                     <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-ulk-900 shadow-sm">{genderLabel(hostel.gender_policy)}</span>
                     {hostel.campus_zone && <span className="rounded-full bg-ulk-900/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">{hostel.campus_zone}</span>}

@@ -40,7 +40,7 @@ export function HeroSection({ period, stats, status, error, reason, loading }) {
             aria-hidden="true"
           />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-ulk-900/95 via-ulk-900/85 to-ulk-900/45" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ulk-900/65 via-ulk-900/45 to-ulk-900/10" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid max-w-6xl gap-12 px-6 py-20 md:px-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-20 lg:py-24">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ulk-100">ULK-KIGALI &middot; Student Accommodation Portal</p>

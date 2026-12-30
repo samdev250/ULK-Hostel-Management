@@ -35,7 +35,7 @@ export function FeaturesSection() {
       className="relative bg-cover bg-center py-16 text-white"
       style={{ backgroundImage: `url(${CAMPUS_IMAGES.garden})` }}
     >
-      <div className="absolute inset-0 bg-ulk-900/90" aria-hidden="true" />
+      <div className="absolute inset-0 bg-ulk-900/55" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ulk-100">Built for the whole campus</p>
