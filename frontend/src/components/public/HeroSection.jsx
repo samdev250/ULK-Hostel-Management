@@ -40,14 +40,15 @@ export function HeroSection({ period, stats, status, error, reason, loading }) {
             aria-hidden="true"
           />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-ulk-900/65 via-ulk-900/45 to-ulk-900/10" aria-hidden="true" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-ulk-900/65 via-ulk-900/45 to-ulk-900/10 md:block" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ulk-900/65 via-ulk-900/20 to-transparent md:hidden" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid max-w-6xl gap-12 px-6 py-20 md:px-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-20 lg:py-24">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ulk-100">ULK-KIGALI &middot; Student Accommodation Portal</p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ulk-100 [text-shadow:0_1px_5px_rgba(0,0,0,0.65)] md:[text-shadow:none]">ULK-KIGALI &middot; Student Accommodation Portal</p>
+            <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight [text-shadow:0_2px_12px_rgba(0,0,0,0.6)] sm:text-5xl md:[text-shadow:none] lg:text-6xl">
               Student Hostel Discovery &amp; Accommodation Management
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-ulk-100 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-7 text-ulk-100 [text-shadow:0_1px_5px_rgba(0,0,0,0.65)] sm:text-lg md:[text-shadow:none]">
               Discover on-campus hostels, check live bed availability, submit your semester booking
               application, and follow your allocation from one centralized platform.
             </p>
