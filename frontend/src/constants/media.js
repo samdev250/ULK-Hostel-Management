@@ -1,4 +1,5 @@
 export const ULK_LOGO = '/images/ulk-logo.png';
+export const HOSTELS_PREVIEW_IMAGE = '/images/hostels-preview.jpg';
 
 export const CAMPUS_IMAGES = Object.freeze({
   hero: '/images/campus-hero.jpg',

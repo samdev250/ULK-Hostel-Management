@@ -19,10 +19,10 @@ import {
   Tabs,
   TextInput,
 } from '../../components/common/DashboardUI.jsx';
-import { CAMPUS_GALLERY } from '../../constants/media.js';
+import { HOSTELS_PREVIEW_IMAGE } from '../../constants/media.js';
 import { formatDate, formatNumber, genderLabel, titleCase } from '../../utils/format.js';
 
-function hostelImage(hostel, index) {
+function hostelImage(hostel) {
   const images = Array.isArray(hostel.hostel_images) ? hostel.hostel_images : [];
   const primary = images
     .map((image) => ({ ...image, url: image.url ?? (/^https?:\/\//i.test(image.storage_path ?? '') ? image.storage_path : null) }))
@@ -30,7 +30,7 @@ function hostelImage(hostel, index) {
     .sort((a, b) => Number(b.is_primary) - Number(a.is_primary))[0];
   return primary
     ? { src: primary.url, alt: primary.alt_text || hostel.name, fallback: false }
-    : { ...CAMPUS_GALLERY[index % CAMPUS_GALLERY.length], fallback: true };
+    : { src: HOSTELS_PREVIEW_IMAGE, alt: 'ULK student hostel preview', fallback: true };
 }
 
 function hostelFacilities(hostel) {
@@ -149,8 +149,8 @@ export default function StudentHostelsPage() {
         />
       ) : (
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((hostel, index) => {
-            const image = hostelImage(hostel, index);
+          {filtered.map((hostel) => {
+            const image = hostelImage(hostel);
             const facilities = hostelFacilities(hostel);
             const availability = hostel.availability;
             const total = Number(availability?.total_beds ?? 0);

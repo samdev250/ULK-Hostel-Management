@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BedDouble, Building2, Mail, MapPin, Phone, Search, Users } from 'lucide-react';
-import { CAMPUS_GALLERY } from '../../constants/media.js';
+import { HOSTELS_PREVIEW_IMAGE } from '../../constants/media.js';
 import { formatNumber, genderLabel, titleCase } from '../../utils/format.js';
 
 function formatRentRange(range) {
@@ -17,9 +17,9 @@ function formatRentRange(range) {
   return null;
 }
 
-function HostelCard({ hostel, index }) {
+function HostelCard({ hostel }) {
   const primaryImage = hostel.images?.find((image) => image.isPrimary && image.url) ?? hostel.images?.find((image) => image.url);
-  const campusFallback = CAMPUS_GALLERY[index % CAMPUS_GALLERY.length];
+  const campusFallback = HOSTELS_PREVIEW_IMAGE;
   const availability = hostel.availability;
   const percentage = availability?.totalBeds
     ? Math.round((availability.availableBeds / availability.totalBeds) * 100)
@@ -30,7 +30,7 @@ function HostelCard({ hostel, index }) {
     <article className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
       <div
         className="relative flex h-40 items-center justify-center bg-cover bg-center"
-        style={primaryImage ? undefined : { backgroundImage: `url(${campusFallback.src})` }}
+        style={primaryImage ? undefined : { backgroundImage: `url(${campusFallback})` }}
       >
         {primaryImage ? (
           <img src={primaryImage.url} alt={primaryImage.altText || hostel.name} className="h-full w-full object-cover" />
@@ -49,7 +49,7 @@ function HostelCard({ hostel, index }) {
           </span>
         )}
         {!primaryImage && (
-          <span className="absolute bottom-3 left-3 text-[11px] font-medium text-white/90">ULK campus view</span>
+          <span className="absolute bottom-3 left-3 text-[11px] font-medium text-white/90">ULK hostel preview</span>
         )}
       </div>
 
@@ -214,7 +214,7 @@ export function HostelShowcase({ hostels, filters, loading, live }) {
         ) : filtered.length > 0 ? (
           <>
             <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((hostel, index) => <HostelCard key={hostel.id} hostel={hostel} index={index} />)}
+              {filtered.map((hostel) => <HostelCard key={hostel.id} hostel={hostel} />)}
             </div>
             <p className="mt-6 text-xs text-slate-500">
               Showing {filtered.length} of {hostels.length} active hostels. Published rates are shown as recorded in the catalog.

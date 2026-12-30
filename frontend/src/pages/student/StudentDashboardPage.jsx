@@ -33,7 +33,7 @@ import {
   StatusBadge,
   Timeline,
 } from '../../components/common/DashboardUI.jsx';
-import { CAMPUS_GALLERY } from '../../constants/media.js';
+import { HOSTELS_PREVIEW_IMAGE } from '../../constants/media.js';
 import { formatDate, formatNumber, genderLabel, titleCase } from '../../utils/format.js';
 
 const QUICK_LINKS = [
@@ -298,7 +298,7 @@ export default function StudentDashboardPage() {
           actions={<Link to="/student/hostels" className="text-xs font-semibold text-ulk-700 hover:underline">View all hostels →</Link>} icon={Building2}>
           <div className="grid gap-4 md:grid-cols-3">
             {hostelItems.slice(0, 3).map((hostel, index) => {
-              const image = hostel.hostel_images?.[0]?.url ?? CAMPUS_GALLERY[index % CAMPUS_GALLERY.length].src;
+              const image = hostel.hostel_images?.[0]?.url ?? HOSTELS_PREVIEW_IMAGE;
               const availability = hostel.availability;
               return (
                 <div key={hostel.id} className="overflow-hidden rounded-xl border border-slate-200">
