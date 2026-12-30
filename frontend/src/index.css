@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ulk-50: #eef8fd;
-  --color-ulk-100: #d7effa;
-  --color-ulk-200: #b0dff4;
-  --color-ulk-400: #2a9dd6;
-  --color-ulk-600: #1677a9;
-  --color-ulk-700: #0e5a82;
-  --color-ulk-800: #0b446b;
-  --color-ulk-900: #0a2f5e;
-  --color-gold-50: #fffbe5;
-  --color-gold-100: #fff2b2;
-  --color-gold-500: #f7c831;
-  --color-gold-700: #9a7400;
+  --color-ulk-50: #eef6fa;
+  --color-ulk-100: #d8eaf4;
+  --color-ulk-200: #b9d9e9;
+  --color-ulk-400: #208fc3;
+  --color-ulk-600: #176da6;
+  --color-ulk-700: #14588b;
+  --color-ulk-800: #104368;
+  --color-ulk-900: #0c3048;
+  --color-gold-50: #fff9e5;
+  --color-gold-100: #fff0b8;
+  --color-gold-500: #ffca28;
+  --color-gold-700: #a87900;
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
@@ -28,7 +28,7 @@
 
 @layer utilities {
   .surface {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(10,47,94,0.04),0_8px_24px_-12px_rgba(10,47,94,0.08)];
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(12,48,72,0.04),0_8px_24px_-12px_rgba(12,48,72,0.08)];
   }
 
   .surface-muted {
