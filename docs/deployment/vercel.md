@@ -6,7 +6,7 @@ This repository is configured as one Vercel project with two Vercel Services: th
 
 1. In Vercel, choose **Add New → Project** and import `samdev250/ULK-Hostel-Management` from GitHub.
 2. Set **Root Directory** to the repository root (`.`). Do not select `frontend/` or `backend/` as the project root.
-3. Keep the project configuration in the root `vercel.json`. It defines each service's root directory, explicitly points the backend at `src/app.js`, routes the API before the frontend, and applies the React SPA fallback only to application routes so static images remain accessible.
+3. Keep the project configuration in the root `vercel.json`. It defines each service's root directory, explicitly points the backend at `src/app.js`, routes the API before the frontend, and applies frontend-service rewrites only to application routes so static images remain accessible.
 4. Add the environment variables below before deploying.
 
 Vercel Services are currently in beta and available on all plans. The top-level routing configuration is in [`vercel.json`](../../vercel.json).
