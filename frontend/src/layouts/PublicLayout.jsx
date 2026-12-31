@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: 'Campus', to: '/#campus' },
   { label: 'Application', to: '/#application' },
   { label: 'FAQ', to: '/#faq' },
+  { label: 'Contact us', to: '/#contact' },
 ];
 
 export default function PublicLayout() {
@@ -43,8 +44,8 @@ export default function PublicLayout() {
               <img src={ULK_LOGO} alt="" className="h-9 w-9 shrink-0 object-contain" />
               <span className="text-sm leading-tight sm:text-base">{APP_NAME}</span>
             </Link>
-            <nav className="flex shrink-0 items-center gap-2 text-sm lg:gap-5" aria-label="Main navigation">
-              <div className="hidden items-center gap-5 lg:flex">
+            <nav className="flex shrink-0 items-center gap-2 text-sm lg:gap-3 xl:gap-5" aria-label="Main navigation">
+              <div className="hidden items-center gap-3 lg:flex xl:gap-5">
                 {NAV_LINKS.map(({ label, to }) => (
                   <Link key={to} to={to} className="text-white/80 transition hover:text-ulk-header-gold">{label}</Link>
                 ))}
@@ -79,6 +80,28 @@ export default function PublicLayout() {
         <Outlet />
       </main>
       <footer className="border-t border-slate-200 bg-white">
+        <section id="contact" className="scroll-mt-32 border-b border-slate-200 bg-slate-50">
+          <div className="mx-auto max-w-6xl px-6 py-10">
+            <h2 className="text-2xl font-bold text-ulk-900">Contact us</h2>
+            <div className="mt-5 grid gap-6 text-sm text-slate-700 sm:grid-cols-2">
+              <div className="space-y-2">
+                <h3 className="font-semibold text-ulk-900">General inquiries</h3>
+                <p><a className="underline" href="mailto:info@ulk.ac.rw">info@ulk.ac.rw</a></p>
+                <p><a className="underline" href="tel:+250788304086">+250 788 304 086</a></p>
+                <p><a className="underline" href="tel:+250788304173">+250 788 304 173</a></p>
+                <p>P.O. Box 2280, Kigali, Rwanda</p>
+              </div>
+              <div className="space-y-2">
+                <h3 className="font-semibold text-ulk-900">Admissions</h3>
+                <p>Kigali <a className="underline" href="mailto:dakigali@ulk.ac.rw">dakigali@ulk.ac.rw</a></p>
+                <p><a className="underline" href="tel:+250788304086">+250 788 304 086</a></p>
+                <p>Gisenyi <a className="underline" href="mailto:dvca-gisenyi@ulk.ac.rw">dvca-gisenyi@ulk.ac.rw</a></p>
+                <p><a className="underline" href="tel:+250788303704">+250 788 303 704</a></p>
+              </div>
+            </div>
+            <a href="https://ulk.ac.rw/contact-us/" className="mt-5 inline-block text-xs text-ulk-700 underline">Official ULK contact page</a>
+          </div>
+        </section>
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>ULK-KIGALI &middot; Student Accommodation Management System</p>
           <div className="flex flex-wrap gap-4">
