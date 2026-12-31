@@ -33,7 +33,7 @@ export function FeaturesSection() {
   return (
     <section
       className="relative bg-cover bg-center py-16 text-white"
-      style={{ backgroundImage: `url(${CAMPUS_IMAGES.garden})` }}
+      style={{ backgroundImage: `url(${CAMPUS_IMAGES.learning})` }}
     >
       <div className="absolute inset-0 bg-ulk-900/55" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-6">
@@ -57,7 +57,7 @@ export function FeaturesSection() {
           <div className="rounded-xl border border-emerald-300/30 bg-emerald-300/10 p-6">
             <h3 className="text-base font-semibold">On-campus only</h3>
             <p className="mt-2 text-sm leading-6 text-ulk-100">
-              This portal covers ULK-KIGALI on-campus hostels. Private off-campus housing is not listed or allocated here.
+              This portal covers ULK on-campus hostels. Private off-campus housing is not listed or allocated here.
             </p>
           </div>
         </div>

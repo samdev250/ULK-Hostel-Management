@@ -7,7 +7,7 @@ export function FinalCtaSection() {
     <section className="mx-auto max-w-6xl px-6 py-16">
       <div
         className="relative overflow-hidden rounded-2xl bg-cover bg-center px-6 py-14 text-center text-white sm:px-12"
-        style={{ backgroundImage: `url(${CAMPUS_IMAGES.aerial})` }}
+        style={{ backgroundImage: `url(${CAMPUS_IMAGES.registrar})` }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-ulk-900/75 via-ulk-900/55 to-ulk-900/35" aria-hidden="true" />
         <div className="relative">
@@ -24,7 +24,7 @@ export function FinalCtaSection() {
               I already have an account
             </Link>
           </div>
-          <p className="mt-6 text-xs text-ulk-100">ULK-Kigali &middot; Kigali, Rwanda</p>
+          <p className="mt-6 text-xs text-ulk-100">Kigali Independent University (ULK)</p>
         </div>
       </div>
     </section>
