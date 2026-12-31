@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
 import { APP_NAME } from '../constants/config.js';
 import { ULK_LOGO } from '../constants/media.js';
 
@@ -58,9 +57,13 @@ export default function PublicLayout() {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-navigation"
                 onClick={() => setMenuOpen((open) => !open)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/25 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ulk-header-gold lg:hidden"
+                className={`group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ulk-header-gold lg:hidden ${menuOpen ? 'border-ulk-header-gold/60 bg-white/10' : 'border-white/20 bg-white/5 hover:border-white/40 hover:bg-white/10'}`}
               >
-                {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+                <span className="relative block h-5 w-5" aria-hidden="true">
+                  <span className={`absolute left-0 top-1 h-0.5 w-5 rounded-full bg-white transition-transform duration-200 motion-reduce:transition-none ${menuOpen ? 'translate-y-1.5 rotate-45' : ''}`} />
+                  <span className={`absolute left-0 top-[9px] h-0.5 w-5 rounded-full bg-white transition-opacity duration-200 motion-reduce:transition-none ${menuOpen ? 'opacity-0' : 'opacity-100'}`} />
+                  <span className={`absolute left-0 top-4 h-0.5 w-5 rounded-full bg-white transition-transform duration-200 motion-reduce:transition-none ${menuOpen ? '-translate-y-1.5 -rotate-45' : ''}`} />
+                </span>
               </button>
             </nav>
           </div>
