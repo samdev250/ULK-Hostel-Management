@@ -1,4 +1,6 @@
-import { Link, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 import { APP_NAME } from '../constants/config.js';
 import { ULK_LOGO } from '../constants/media.js';
 
@@ -11,6 +13,22 @@ const NAV_LINKS = [
 ];
 
 export default function PublicLayout() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function closeOnEscape(event) {
+      if (event.key === 'Escape') setMenuOpen(false);
+    }
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       <header className="sticky top-0 z-30 shadow-sm">
@@ -21,12 +39,12 @@ export default function PublicLayout() {
           </div>
         </div>
         <div className="border-b border-white/10 bg-ulk-header text-white">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
-            <Link to="/" className="flex items-center gap-2.5 font-semibold text-white">
-              <img src={ULK_LOGO} alt="" className="h-9 w-9 object-contain" />
-              <span>{APP_NAME}</span>
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6">
+            <Link to="/" className="flex min-w-0 items-center gap-2 font-semibold text-white sm:gap-2.5">
+              <img src={ULK_LOGO} alt="" className="h-9 w-9 shrink-0 object-contain" />
+              <span className="text-sm leading-tight sm:text-base">{APP_NAME}</span>
             </Link>
-            <nav className="flex items-center gap-5 text-sm" aria-label="Main navigation">
+            <nav className="flex shrink-0 items-center gap-2 text-sm lg:gap-5" aria-label="Main navigation">
               <div className="hidden items-center gap-5 lg:flex">
                 {NAV_LINKS.map(({ label, to }) => (
                   <Link key={to} to={to} className="text-white/80 transition hover:text-ulk-header-gold">{label}</Link>
@@ -34,8 +52,24 @@ export default function PublicLayout() {
               </div>
               <Link to="/register" className="hidden text-white/85 transition hover:text-ulk-header-gold sm:inline">Create account</Link>
               <Link to="/login" className="rounded-md bg-ulk-header-gold px-4 py-2 font-semibold text-ulk-header transition hover:brightness-95">Sign in</Link>
+              <button
+                type="button"
+                aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-navigation"
+                onClick={() => setMenuOpen((open) => !open)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/25 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ulk-header-gold lg:hidden"
+              >
+                {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              </button>
             </nav>
           </div>
+          <nav id="mobile-navigation" aria-label="Mobile navigation" className={`${menuOpen ? 'block' : 'hidden'} border-t border-white/15 px-6 pb-4 pt-2 lg:hidden`}>
+            {NAV_LINKS.map(({ label, to }) => (
+              <Link key={to} to={to} onClick={() => setMenuOpen(false)} className="block rounded-md px-3 py-2.5 text-sm font-medium text-white/90 hover:bg-white/10">{label}</Link>
+            ))}
+            <Link to="/register" onClick={() => setMenuOpen(false)} className="block rounded-md px-3 py-2.5 text-sm font-medium text-ulk-header-gold hover:bg-white/10">Create account</Link>
+          </nav>
         </div>
       </header>
       <main className="flex-1">
