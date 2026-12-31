@@ -79,34 +79,34 @@ export default function PublicLayout() {
       <main className="flex-1">
         <Outlet />
       </main>
-      <footer className="border-t border-slate-200 bg-white">
-        <section id="contact" className="scroll-mt-32 border-b border-slate-200 bg-slate-50">
+      <footer className="border-t-4 border-ulk-header-gold bg-ulk-header text-white">
+        <section id="contact" className="scroll-mt-32 border-b border-white/15">
           <div className="mx-auto max-w-6xl px-6 py-10">
-            <h2 className="text-2xl font-bold text-ulk-900">Contact us</h2>
-            <div className="mt-5 grid gap-6 text-sm text-slate-700 sm:grid-cols-2">
+            <h2 className="text-2xl font-bold text-white">Contact us</h2>
+            <div className="mt-5 grid gap-6 text-sm text-white/85 sm:grid-cols-2">
               <div className="space-y-2">
-                <h3 className="font-semibold text-ulk-900">General inquiries</h3>
+                <h3 className="font-semibold text-ulk-header-gold">General inquiries</h3>
                 <p><a className="underline" href="mailto:info@ulk.ac.rw">info@ulk.ac.rw</a></p>
                 <p><a className="underline" href="tel:+250788304086">+250 788 304 086</a></p>
                 <p><a className="underline" href="tel:+250788304173">+250 788 304 173</a></p>
                 <p>P.O. Box 2280, Kigali, Rwanda</p>
               </div>
               <div className="space-y-2">
-                <h3 className="font-semibold text-ulk-900">Admissions</h3>
+                <h3 className="font-semibold text-ulk-header-gold">Admissions</h3>
                 <p>Kigali <a className="underline" href="mailto:dakigali@ulk.ac.rw">dakigali@ulk.ac.rw</a></p>
                 <p><a className="underline" href="tel:+250788304086">+250 788 304 086</a></p>
                 <p>Gisenyi <a className="underline" href="mailto:dvca-gisenyi@ulk.ac.rw">dvca-gisenyi@ulk.ac.rw</a></p>
                 <p><a className="underline" href="tel:+250788303704">+250 788 303 704</a></p>
               </div>
             </div>
-            <a href="https://ulk.ac.rw/contact-us/" className="mt-5 inline-block text-xs text-ulk-700 underline">Official ULK contact page</a>
+            <a href="https://ulk.ac.rw/contact-us/" className="mt-5 inline-block text-xs text-ulk-header-gold underline">Official ULK contact page</a>
           </div>
         </section>
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 text-xs text-white/75 sm:flex-row sm:items-center sm:justify-between">
           <p>ULK-KIGALI &middot; Student Accommodation Management System</p>
           <div className="flex flex-wrap gap-4">
             {NAV_LINKS.map(({ label, to }) => (
-              <Link key={to} to={to} className="hover:text-ulk-700">{label}</Link>
+              <Link key={to} to={to} className="hover:text-ulk-header-gold">{label}</Link>
             ))}
           </div>
         </div>
