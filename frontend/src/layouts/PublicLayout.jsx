@@ -57,7 +57,7 @@ export default function PublicLayout() {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-navigation"
                 onClick={() => setMenuOpen((open) => !open)}
-                className={`group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ulk-header-gold lg:hidden ${menuOpen ? 'border-ulk-header-gold/60 bg-white/10' : 'border-white/20 bg-white/5 hover:border-white/40 hover:bg-white/10'}`}
+                className={`group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ulk-header-gold lg:hidden ${menuOpen ? 'bg-white/10' : 'hover:bg-white/10'}`}
               >
                 <span className="relative block h-5 w-5" aria-hidden="true">
                   <span className={`absolute left-0 top-1 h-0.5 w-5 rounded-full bg-white transition-transform duration-200 motion-reduce:transition-none ${menuOpen ? 'translate-y-1.5 rotate-45' : ''}`} />
