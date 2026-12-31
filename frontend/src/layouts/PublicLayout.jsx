@@ -83,7 +83,7 @@ export default function PublicLayout() {
         <section id="contact" className="scroll-mt-32 border-b border-white/15">
           <div className="mx-auto max-w-6xl px-6 py-10">
             <h2 className="text-2xl font-bold text-white">Contact us</h2>
-            <div className="mt-5 grid gap-6 text-sm text-white/85 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-2 gap-3 text-xs text-white/85 sm:gap-6 sm:text-sm [&_a]:break-all">
               <div className="space-y-2">
                 <h3 className="font-semibold text-ulk-header-gold">General inquiries</h3>
                 <p><a className="underline" href="mailto:info@ulk.ac.rw">info@ulk.ac.rw</a></p>
