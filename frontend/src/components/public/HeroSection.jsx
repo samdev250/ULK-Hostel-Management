@@ -41,7 +41,7 @@ export function HeroSection({ period, stats, status, error, reason, loading }) {
   return (
     <div>
       <section className="border-b border-slate-200 bg-[#f4f8fb] text-slate-900" aria-label="ULK student accommodation">
-        <div className="relative aspect-[2/1] overflow-hidden bg-ulk-900 lg:aspect-auto lg:h-[clamp(22rem,36vw,34rem)]">
+        <div className="relative aspect-[2/1] overflow-hidden bg-ulk-900">
           {HERO_SLIDES.map((item, index) => (
             <img
               key={item.src}
@@ -49,7 +49,7 @@ export function HeroSection({ period, stats, status, error, reason, loading }) {
               alt={activeSlide === index ? item.alt : ''}
               aria-hidden={activeSlide !== index}
               fetchPriority={index === 0 ? 'high' : 'auto'}
-              className="absolute inset-0 h-full w-full object-contain transition-opacity duration-700 motion-reduce:transition-none lg:object-cover lg:object-[center_38%]"
+              className="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700 motion-reduce:transition-none"
               style={{ opacity: activeSlide === index ? 1 : 0 }}
             />
           ))}
