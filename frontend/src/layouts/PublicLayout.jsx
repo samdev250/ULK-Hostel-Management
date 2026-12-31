@@ -38,7 +38,7 @@ export default function PublicLayout() {
           </div>
         </div>
         <div className="order-1 border-b border-white/10 bg-ulk-header text-white lg:order-none">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 pl-4 pr-1 py-3 sm:gap-4 sm:px-6">
             <Link to="/" className="flex min-w-0 items-center gap-2 font-semibold text-white sm:gap-2.5">
               <img src={ULK_LOGO} alt="" className="h-9 w-9 shrink-0 object-contain" />
               <span className="text-sm leading-tight sm:text-base">{APP_NAME}</span>
