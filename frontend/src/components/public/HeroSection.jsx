@@ -49,7 +49,7 @@ export function HeroSection({ period, stats, status, error, reason, loading }) {
               alt={activeSlide === index ? item.alt : ''}
               aria-hidden={activeSlide !== index}
               fetchPriority={index === 0 ? 'high' : 'auto'}
-              className="absolute inset-0 h-full w-full object-contain transition-opacity duration-700 motion-reduce:transition-none lg:object-cover lg:object-[center_38%]"
+              className="absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 motion-reduce:transition-none lg:object-[center_38%]"
               style={{ opacity: activeSlide === index ? 1 : 0 }}
             />
           ))}
