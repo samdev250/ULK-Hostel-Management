@@ -31,24 +31,56 @@ export function HeroSection({ period, stats, status, error, reason, loading }) {
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-ulk-900 text-white" aria-label="ULK-Kigali campus">
+      <section className="relative overflow-hidden bg-ulk-900 text-white" aria-label="ULK student accommodation">
         {HERO_SLIDES.map((slide, index) => (
           <div
             key={slide.src}
-            className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+            className="absolute inset-0 hidden bg-cover bg-center transition-opacity duration-1000 md:block"
             style={{ backgroundImage: `url(${slide.src})`, opacity: activeSlide === index ? 1 : 0 }}
             aria-hidden="true"
           />
         ))}
         <div className="absolute inset-0 hidden bg-gradient-to-r from-ulk-900/65 via-ulk-900/45 to-ulk-900/10 md:block" aria-hidden="true" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ulk-900/65 via-ulk-900/20 to-transparent md:hidden" aria-hidden="true" />
-        <div className="relative z-10 mx-auto grid max-w-6xl gap-12 px-6 py-20 md:px-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-20 lg:py-24">
+
+        <div className="relative md:hidden">
+          <div className="relative aspect-[2/1] overflow-hidden bg-ulk-900">
+            {HERO_SLIDES.map((slide, index) => (
+              <img
+                key={slide.src}
+                src={slide.src}
+                alt={activeSlide === index ? slide.alt : ''}
+                aria-hidden={activeSlide !== index}
+                className="absolute inset-0 h-full w-full object-contain transition-opacity duration-700"
+                style={{ opacity: activeSlide === index ? 1 : 0 }}
+              />
+            ))}
+          </div>
+          <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
+            <button type="button" onClick={() => goToSlide(activeSlide - 1)} aria-label="Previous campus photo"
+              className="rounded-full p-2 text-white/80 hover:bg-white/10 hover:text-white">
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <div className="flex items-center gap-2" role="group" aria-label="Campus photos">
+              {HERO_SLIDES.map((slide, index) => (
+                <button key={slide.src} type="button" onClick={() => goToSlide(index)}
+                  aria-label={`Show campus photo ${index + 1}: ${slide.alt}`} aria-pressed={activeSlide === index}
+                  className={`h-2 rounded-full transition-all ${activeSlide === index ? 'w-7 bg-white' : 'w-2 bg-white/50'}`} />
+              ))}
+            </div>
+            <button type="button" onClick={() => goToSlide(activeSlide + 1)} aria-label="Next campus photo"
+              className="rounded-full p-2 text-white/80 hover:bg-white/10 hover:text-white">
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div className="relative z-10 mx-auto grid max-w-6xl gap-8 px-6 py-10 md:gap-12 md:px-16 md:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-20 lg:py-24">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ulk-100 [text-shadow:0_1px_5px_rgba(0,0,0,0.65)] md:[text-shadow:none]">ULK-KIGALI &middot; Student Accommodation Portal</p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight [text-shadow:0_2px_12px_rgba(0,0,0,0.6)] sm:text-5xl md:[text-shadow:none] lg:text-6xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ulk-100">ULK-KIGALI &middot; Student Accommodation Portal</p>
+            <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               Student Hostel Discovery &amp; Accommodation Management
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-ulk-100 [text-shadow:0_1px_5px_rgba(0,0,0,0.65)] sm:text-lg md:[text-shadow:none]">
+            <p className="mt-6 max-w-2xl text-base leading-7 text-ulk-100 sm:text-lg">
               Discover on-campus hostels, check live bed availability, submit your semester booking
               application, and follow your allocation from one centralized platform.
             </p>
@@ -125,7 +157,7 @@ export function HeroSection({ period, stats, status, error, reason, loading }) {
           type="button"
           onClick={() => goToSlide(activeSlide - 1)}
           aria-label="Previous campus photo"
-          className="absolute bottom-4 left-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-ulk-900/50 text-white shadow-lg backdrop-blur-sm transition hover:bg-white hover:text-ulk-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:bottom-auto md:left-4 md:top-1/2 md:-translate-y-1/2 lg:left-6"
+          className="absolute left-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-ulk-900/50 text-white shadow-lg backdrop-blur-sm transition hover:bg-white hover:text-ulk-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:flex lg:left-6"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -133,12 +165,12 @@ export function HeroSection({ period, stats, status, error, reason, loading }) {
           type="button"
           onClick={() => goToSlide(activeSlide + 1)}
           aria-label="Next campus photo"
-          className="absolute bottom-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-ulk-900/50 text-white shadow-lg backdrop-blur-sm transition hover:bg-white hover:text-ulk-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:bottom-auto md:right-4 md:top-1/2 md:-translate-y-1/2 lg:right-6"
+          className="absolute right-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-ulk-900/50 text-white shadow-lg backdrop-blur-sm transition hover:bg-white hover:text-ulk-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:flex lg:right-6"
         >
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <div className="relative z-10 mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-6 pb-16 text-xs text-ulk-100 md:px-16 md:pb-6 lg:px-20">
+        <div className="relative z-10 mx-auto hidden max-w-6xl flex-wrap items-center gap-4 px-6 pb-6 text-xs text-ulk-100 md:flex md:px-16 lg:px-20">
           <span>ULK-Kigali &middot; Kigali, Rwanda</span>
           <div className="flex items-center gap-2" role="group" aria-label="Campus background photos">
             {HERO_SLIDES.map((slide, index) => (
